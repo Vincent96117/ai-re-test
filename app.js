@@ -273,6 +273,8 @@ function topkToSnapshotText(topk){
   // If your prompt requires real OI/Funding/HTF, wire them in first.
   return topk.map(x=>JSON.stringify({
     symbol:x.symbol,
+     price: Number(x.mark || x.mid || 0),   // ✅ 新增：給 AI 定價用（優先 mark）
+  MARK: Number(x.mark || 0), 
     SCORE:+x.score.toFixed(4),
     SPREADZ:x.spreadZ,
     DISZ:x.disZ,
